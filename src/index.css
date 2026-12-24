@@ -1,0 +1,291 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* SEV7EN STUDIO — monochrome tonal minimal.
+   Theme tokens live in CSS variables; tailwind.config.js maps utility
+   colours onto them, so toggling data-theme re-skins the whole app. */
+:root {
+  --bg: #060606;
+  --bg2: #0d0d0d;
+  --panel: #111111;
+  --ink: #f4f1ec;
+  --muted: #9a968f;
+  --line: #262622;
+  --card: #f4f1ec;
+  --card-ink: #111111;
+  --accent: #f4f1ec;
+  --accent-ink: #060606;
+  --err: #e08a7a;
+  --ease: cubic-bezier(0.22, 0.8, 0.24, 1);
+}
+html[data-theme='light'] {
+  --bg: #f4f1ec;
+  --bg2: #ece7de;
+  --panel: #fffdf8;
+  --ink: #111110;
+  --muted: #6d6960;
+  --line: #ddd6c9;
+  --card: #111110;
+  --card-ink: #f4f1ec;
+  --accent: #111110;
+  --accent-ink: #f4f1ec;
+  --err: #b23c2a;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-bg font-sans text-base leading-[1.6] text-ink antialiased;
+    overflow-x: hidden;
+    transition: background 0.5s var(--ease), color 0.5s var(--ease);
+  }
+  button {
+    font-family: inherit;
+    color: inherit;
+    background: none;
+    border: 0;
+    cursor: pointer;
+  }
+  img,
+  svg {
+    display: block;
+  }
+  ::selection {
+    background: var(--ink);
+    color: var(--bg);
+  }
+}
+
+@layer components {
+  .eyebrow {
+    @apply text-[0.68rem] font-bold uppercase tracking-[0.34em] text-muted;
+  }
+  .muted {
+    @apply text-[0.9rem] text-muted;
+  }
+  .seven {
+    @apply font-serif italic;
+  }
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-full border border-ink px-8 py-[0.95rem] text-[0.72rem] font-extrabold uppercase tracking-[0.24em] transition duration-300 ease-sev hover:-translate-y-0.5 disabled:pointer-events-none disabled:opacity-45;
+  }
+  .btn-solid {
+    @apply bg-accent text-accentink;
+  }
+  .btn-ghost {
+    @apply border-line bg-transparent text-ink hover:border-ink;
+  }
+  .text-link {
+    @apply inline-block whitespace-nowrap border-b border-line py-[0.4rem] text-[0.7rem] font-extrabold uppercase tracking-[0.24em] transition-colors duration-300 hover:border-ink;
+  }
+  .icon-btn {
+    @apply relative grid h-10 w-10 place-items-center rounded-full transition-colors duration-300 hover:bg-panel;
+  }
+  .nav-link {
+    @apply relative py-[0.3rem] text-[0.72rem] font-bold uppercase tracking-[0.26em];
+  }
+  .nav-link::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    height: 1px;
+    width: 100%;
+    background: var(--ink);
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform 0.45s var(--ease);
+  }
+  .nav-link:hover::after {
+    transform: scaleX(1);
+    transform-origin: left;
+  }
+  .chip {
+    @apply rounded-full border border-line px-[1.15rem] py-[0.55rem] text-[0.68rem] font-extrabold uppercase tracking-[0.2em] transition-all duration-300 ease-sev hover:border-ink;
+  }
+  .chip.active {
+    @apply border-ink bg-ink text-bg;
+  }
+  .field-input {
+    @apply w-full rounded-xl border border-line bg-panel px-[0.9rem] py-[0.7rem] text-[0.92rem] text-ink outline-none transition-colors duration-300 focus:border-ink;
+  }
+  .field.invalid .field-input {
+    border-color: var(--err);
+  }
+  .badge {
+    @apply whitespace-nowrap rounded-full border border-muted px-[0.8rem] py-[0.38rem] text-[0.6rem] font-extrabold uppercase tracking-[0.22em] text-muted;
+  }
+  .badge.pending {
+    @apply border-ink text-ink;
+  }
+  .badge.shipped {
+    @apply border-ink bg-ink text-bg;
+  }
+  .badge.delivered {
+    opacity: 0.55;
+  }
+  .badge.cancelled {
+    color: var(--err);
+    border-color: var(--err);
+  }
+  .summary-card {
+    @apply grid gap-[1.1rem] rounded-[20px] border border-line bg-panel p-[1.7rem];
+  }
+  .admin-panel {
+    @apply mb-[1.1rem] rounded-[18px] border border-line bg-panel p-[1.6rem];
+  }
+  .panel-title {
+    @apply mb-[1.2rem] text-[0.72rem] font-extrabold tracking-[0.3em];
+  }
+  /* checkout steps with numbered / ticked markers */
+  .steps {
+    @apply mt-[1.4rem] flex list-none flex-wrap gap-x-[2.2rem] gap-y-3 text-[0.66rem] font-extrabold uppercase tracking-[0.24em] text-muted;
+    counter-reset: step;
+  }
+  .steps li {
+    position: relative;
+    padding-left: 1.9rem;
+    display: flex;
+    align-items: center;
+    min-height: 22px;
+  }
+  .steps li::before {
+    counter-increment: step;
+    content: counter(step);
+    position: absolute;
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 22px;
+    height: 22px;
+    border: 1px solid var(--line);
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    font-size: 0.65rem;
+  }
+  .steps li.current {
+    color: var(--ink);
+  }
+  .steps li.current::before {
+    background: var(--ink);
+    color: var(--bg);
+    border-color: var(--ink);
+  }
+  .steps li.done::before {
+    content: '✓';
+    border-color: var(--ink);
+    color: var(--ink);
+  }
+  .pay-option {
+    @apply flex cursor-pointer items-start gap-4 rounded-2xl border border-line px-[1.2rem] py-[1.05rem] transition-colors duration-300 hover:border-muted;
+  }
+  .pay-option:has(input:checked) {
+    border-color: var(--ink);
+    background: var(--panel);
+  }
+  .pay-option input {
+    margin-top: 0.3rem;
+    accent-color: var(--ink);
+    width: 17px;
+    height: 17px;
+    flex: none;
+  }
+  /* real product photography, tonal garment illustration behind as fallback */
+  .photo {
+    position: relative;
+    display: block;
+    width: 100%;
+    height: 100%;
+    background: var(--card);
+    overflow: hidden;
+  }
+  .photo > svg {
+    position: absolute;
+    inset: 0;
+    margin: auto;
+    width: 58%;
+    height: auto;
+  }
+  .photo > img {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: grayscale(1) contrast(1.05);
+    transition: transform 0.8s var(--ease);
+  }
+  .p-tag {
+    @apply absolute left-[1.1rem] top-4 z-[2] rounded-full px-[0.6rem] py-[0.28rem] text-[0.58rem] font-extrabold uppercase tracking-[0.3em];
+    background: color-mix(in srgb, var(--card) 82%, transparent);
+  }
+  .line-art {
+    @apply h-[82px] w-[76px] flex-none overflow-hidden rounded-xl bg-card max-[480px]:h-[66px] max-[480px]:w-[58px];
+  }
+  .line-art img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: grayscale(1) contrast(1.05);
+  }
+  .powered a {
+    color: var(--ink);
+    text-decoration: none;
+    border-bottom: 1px solid var(--muted);
+    padding-bottom: 1px;
+    transition: border-color 0.3s, opacity 0.3s;
+  }
+  .powered a:hover {
+    border-color: var(--ink);
+    opacity: 0.75;
+  }
+}
+
+/* marquee */
+.marquee-track {
+  display: flex;
+  width: max-content;
+  white-space: nowrap;
+  animation: marquee 36s linear infinite;
+}
+.marquee-track span {
+  padding: 0 1.6rem;
+}
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* gentle float on the product-detail photograph */
+@keyframes floaty {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+.floaty {
+  animation: floaty 9s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+  .marquee-track {
+    animation: none;
+  }
+}
